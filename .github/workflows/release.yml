@@ -1,0 +1,30 @@
+name: Package extension release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create extension ZIP
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          archive="wa-channel-text-exporter-${TAG_NAME}.zip"
+          zip "$archive" manifest.json popup.html content.js README.md LICENSE
+          zip -r "$archive" icons
+          echo "ARCHIVE=$archive" >> "$GITHUB_ENV"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: gh release create "$TAG_NAME" "$ARCHIVE" --generate-notes

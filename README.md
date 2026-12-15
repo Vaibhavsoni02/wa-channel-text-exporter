@@ -10,6 +10,10 @@ WhatsApp Web to a CSV file for a date range.
 
 After editing any file, click the reload icon on the extension's card and refresh WhatsApp Web.
 
+## Download a release
+Version tags in the format `v*` create a GitHub Release with a ZIP package. Download and extract
+the ZIP, then use **Load unpacked** in `chrome://extensions` and select the extracted folder.
+
 ## Use
 1. Open a channel. The **Export** button (bottom-right) turns green.
 2. Pick a **From** date or a preset (7 days, 30 days, All). **To** is always today.
